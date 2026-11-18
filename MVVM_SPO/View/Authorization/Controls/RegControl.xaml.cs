@@ -32,7 +32,7 @@ namespace MVVM_SPO.View.Controls
                 return regCommand ??
                   (regCommand = new RelayCommand(obj =>
                   {
-                      //todo переход на регистрацию 
+                      EventAuth.Invoke(this, EventArgs.Empty);
                   }));
             }
         }

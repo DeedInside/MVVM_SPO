@@ -11,6 +11,7 @@ namespace MVVM_SPO.View.Controls
         public string Login { get; set; }
         public string Password { get; set; }
         public event EventHandler EventReg;
+        public event EventHandler EventAuthUserControl;
         public AutoControl()
         {
             InitializeComponent();
@@ -30,7 +31,7 @@ namespace MVVM_SPO.View.Controls
                           && q.Password == Password);
                           if(user != null)
                           {
-
+                              EventAuthUserControl.Invoke(user,EventArgs.Empty);
                           }
                       }
                       else

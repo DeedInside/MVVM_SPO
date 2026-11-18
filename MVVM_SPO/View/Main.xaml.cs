@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using MVVM_SPO.ViewModel;
+using System.Windows;
 
 namespace MVVM_SPO.View
 {
@@ -12,6 +13,8 @@ namespace MVVM_SPO.View
             if(autorization.ShowDialog() == true) 
             { 
                 InitializeComponent();
+                MainVM vm = new MainVM(autorization.AuthUser);
+                DataContext = vm;
             }
             else
             {
