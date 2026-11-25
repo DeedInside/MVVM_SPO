@@ -8,8 +8,8 @@ namespace MVVM_SPO.View.Controls
 
     public partial class AutoControl : UserControl
     {
-        public string Login { get; set; }
-        public string Password { get; set; }
+        public string Login { get; set; } = "3";
+        public string Password { get; set; } = "3";
         public event EventHandler EventReg;
         public event EventHandler EventAuthUserControl;
         public AutoControl()

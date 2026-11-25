@@ -21,7 +21,7 @@ namespace MVVM_SPO.ViewModel
             }
             else if (user.Role.Name == "user")
             {
-                MenegerControl control = new MenegerControl();
+                UsersControl control = new UsersControl();
                 SelectedControl = control;
             }
         }

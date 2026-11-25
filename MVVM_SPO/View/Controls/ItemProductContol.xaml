@@ -1,0 +1,29 @@
+﻿<UserControl x:Class="MVVM_SPO.View.Controls.ItemProductContol"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MVVM_SPO.View.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="250" d:DesignWidth="230">
+    <Border BorderBrush="Black"
+        BorderThickness="1"
+        Padding="5"
+        Width="230"
+        Height="250">
+        <StackPanel>
+            <Border BorderBrush="Black"
+                BorderThickness="1">
+                <Image Width="200" Height="200"
+                   Source="{Binding Product.ImagePath}"/>
+            </Border>
+            <TextBlock Text="{Binding Product.Name}"/>
+            <TextBlock>
+            <Run Text="{Binding Product.Price}"/>
+            <Run Text="руб."/>
+            <Run Text="{Binding Product.Count}" TextDecorations="{Binding DecorTextCount}"/>
+            <Run Text="шт." TextDecorations="{Binding DecorTextCount}"/>
+            </TextBlock>
+        </StackPanel>
+    </Border>
+</UserControl>
