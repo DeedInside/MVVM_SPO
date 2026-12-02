@@ -31,7 +31,13 @@
                         <Button Content="-" Margin="5" Width="100"/>
                         <Button Content="+-" Margin="5" Width="100"/>
                     </StackPanel>
-                    <ListBox ItemsSource="{Binding ItemsProduct}"/>
+                    <ListBox ItemsSource="{Binding ItemsProduct}">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                    </ListBox>
                 </DockPanel>
             </TabItem>
             <TabItem Header="User">

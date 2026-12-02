@@ -1,20 +1,35 @@
 ﻿using MVVM_SPO.Data;
 using MVVM_SPO.Model;
+using MVVM_SPO.View;
 using MVVM_SPO.View.Controls;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 
 namespace MVVM_SPO.ViewModel
 {
-    internal class AdminControlVM
+    internal class AdminControlVM: INotifyPropertyChanged
     {
-        //public ObservableCollection<Product> Products { get; set; }
-        public List<UserControl> ItemsProduct { get; set; } = new();
+        public ObservableCollection<Product> Products { get; set; }
+        private List<UserControl> itemsProduct = new();
+        public List<UserControl> ItemsProduct 
+        {
+            get
+            {
+                return itemsProduct;
+            } 
+            set 
+            {
+                itemsProduct = value; 
+                OnPropertyChanged("ItemsProduct"); 
+            } 
+        }
         public AdminControlVM()
         {
-            //Products = LocalDataContext.Products;
-            ItemsProduct = InitItemsProdut(LocalDataContext.Products);
+            Products = LocalDataContext.Products;
+            ItemsProduct = InitItemsProdut(Products);
         }
 
         private List<UserControl> InitItemsProdut(ObservableCollection<Product> products)
@@ -37,10 +52,13 @@ namespace MVVM_SPO.ViewModel
                 return addCommand ??
                   (addCommand = new RelayCommand(obj =>
                   {
-                      LocalDataContext.Products.Add(new Product()
+                      AddProductWindow addProduct = new();
+                      
+                      if(addProduct.ShowDialog() == true)
                       {
-                          Id = 3, Count = 100, Description = "description add", ImagePath="Source\\Images\\Default.png", Name="nameadd test", Price= 9999
-                      });
+                          LocalDataContext.Products.Add(addProduct.NewProduct);
+                          ItemsProduct = InitItemsProdut(Products);
+                      }
                   }));
             }
         }
@@ -71,6 +89,13 @@ namespace MVVM_SPO.ViewModel
                       }
                   }));
             }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        public void OnPropertyChanged([CallerMemberName] string prop = "")
+        {
+            if (PropertyChanged != null)
+                PropertyChanged(this, new PropertyChangedEventArgs(prop));
         }
     }
 }
