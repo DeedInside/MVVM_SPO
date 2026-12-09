@@ -8,6 +8,7 @@ namespace MVVM_SPO.View.Controls
 
     public partial class AutoControl : UserControl
     {
+        private ApplicationContext _context;
         public string Login { get; set; } = "3";
         public string Password { get; set; } = "3";
         public event EventHandler EventReg;
@@ -16,6 +17,7 @@ namespace MVVM_SPO.View.Controls
         {
             InitializeComponent();
             DataContext = this;
+            _context = new ApplicationContext();
         }
         private RelayCommand autorizationCommand;
         public RelayCommand AutorizationCommand
@@ -27,7 +29,7 @@ namespace MVVM_SPO.View.Controls
                   {
                       if(!string.IsNullOrWhiteSpace(Login) && !string.IsNullOrWhiteSpace(Password))
                       {
-                          User user = LocalDataContext.Users.FirstOrDefault(q => q.Login == Login 
+                          User user = _context.Users.FirstOrDefault(q => q.Login == Login 
                           && q.Password == Password);
                           if(user != null)
                           {

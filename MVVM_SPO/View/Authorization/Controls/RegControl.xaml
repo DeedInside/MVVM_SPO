@@ -13,11 +13,11 @@
             <Label Content="Login"/>
         </StackPanel>
         <StackPanel Margin="5" Orientation="Horizontal">
-            <TextBox Text="{Binding Password}" Width="120"/>
+            <TextBox Text="{Binding OnePassword}" Width="120"/>
             <Label Content="Password"/>
         </StackPanel>
         <StackPanel Margin="5" Orientation="Horizontal">
-            <TextBox Text="{Binding Password}" Width="120"/>
+            <TextBox Text="{Binding TwoPassword}" Width="120"/>
             <Label Content="Password"/>
         </StackPanel>
         <StackPanel>
