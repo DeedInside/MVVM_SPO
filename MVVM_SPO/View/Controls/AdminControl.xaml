@@ -28,10 +28,11 @@
                     <StackPanel Orientation="Horizontal" Margin="5" DockPanel.Dock="Bottom">
                         <Button Content="+" Margin="5" Width="100"
                                 Command="{Binding AddCommand}"/>
-                        <Button Content="-" Margin="5" Width="100"/>
-                        <Button Content="+-" Margin="5" Width="100"/>
+                        <Button Content="-" Command="{Binding RemoveCommand}" Margin="5" Width="100"/>
+                        <Button Content="+-" Command="{Binding EdithCommand}" Margin="5" Width="100"/>
                     </StackPanel>
-                    <ListBox ItemsSource="{Binding ItemsProduct}">
+                    <ListBox ItemsSource="{Binding ItemsProduct}"
+                             SelectedItem="{Binding SelectedProduct}">
                         <ListBox.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <WrapPanel/>

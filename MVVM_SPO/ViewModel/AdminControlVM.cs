@@ -12,8 +12,10 @@ namespace MVVM_SPO.ViewModel
 {
     internal class AdminControlVM: INotifyPropertyChanged
     {
+        ApplicationContext _context;
         public ObservableCollection<Product> Products { get; set; }
         private List<UserControl> itemsProduct = new();
+        public ItemProductContol SelectedProduct { get; set; }
         public List<UserControl> ItemsProduct 
         {
             get
@@ -28,7 +30,8 @@ namespace MVVM_SPO.ViewModel
         }
         public AdminControlVM()
         {
-            Products = LocalDataContext.Products;
+            _context = new ApplicationContext();
+            Products = _context.Products.Local.ToObservableCollection();
             ItemsProduct = InitItemsProdut(Products);
         }
 
@@ -56,7 +59,8 @@ namespace MVVM_SPO.ViewModel
                       
                       if(addProduct.ShowDialog() == true)
                       {
-                          LocalDataContext.Products.Add(addProduct.NewProduct);
+                          _context.Products.Add(addProduct.NewProduct);
+                          _context.SaveChanges();
                           ItemsProduct = InitItemsProdut(Products);
                       }
                   }));
@@ -87,6 +91,50 @@ namespace MVVM_SPO.ViewModel
                       {
                           currentWindow.Close();
                       }
+                  }));
+            }
+        }
+
+        private RelayCommand removeCommand;
+        public RelayCommand RemoveCommand
+        {
+            get
+            {
+                return removeCommand ??
+                  (removeCommand = new RelayCommand(obj =>
+                  {
+                      if (SelectedProduct != null)
+                      {
+                          Product product = SelectedProduct.Product;
+
+                          if (product != null)
+                          {
+                              _context.Products.Remove(product);
+                              _context.SaveChanges();
+                              ItemsProduct = InitItemsProdut(Products);
+                          }
+                          else
+                          {
+                              throw new Exception("карточка товара оказалась null");
+                          }
+                      }
+                      else
+                      {
+                          MessageBox.Show("товар не выбран");
+                      }
+                  }));
+            }
+        }
+
+        private RelayCommand edithCommand;
+        public RelayCommand EdithCommand
+        {
+            get
+            {
+                return edithCommand ??
+                  (edithCommand = new RelayCommand(obj =>
+                  {
+                    
                   }));
             }
         }
